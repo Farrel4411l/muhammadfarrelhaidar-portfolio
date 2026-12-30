@@ -1,5 +1,9 @@
 import { ImageResponse } from "next/og";
-import { FEATURED_PROJECTS, getProjectBySlug, PERSON } from "@/lib/portfolio-data";
+import {
+  FEATURED_PROJECTS,
+  getProjectBySlug,
+  PERSON,
+} from "@/lib/portfolio-data";
 
 export function generateStaticParams() {
   return FEATURED_PROJECTS.map((project) => ({
@@ -39,7 +43,7 @@ export default async function Image({
           padding: "64px 72px",
           backgroundColor: "#040509",
           backgroundImage:
-            "radial-gradient(circle at 82% 20%, rgba(59, 130, 246, 0.24), transparent 45%), radial-gradient(circle at 18% 82%, rgba(139, 92, 246, 0.2), transparent 45%)",
+            "radial-gradient(circle at 82% 20%, rgba(34, 211, 238, 0.24), transparent 45%), radial-gradient(circle at 18% 82%, rgba(139, 92, 246, 0.2), transparent 45%)",
           color: "#ffffff",
         }}
       >
@@ -59,13 +63,13 @@ export default async function Image({
               backgroundColor: "rgba(255,255,255,0.05)",
               fontSize: 18,
               fontWeight: 600,
-              color: "#93c5fd",
+              color: "#67e8f9",
               letterSpacing: "0.06em",
             }}
           >
             {category.toUpperCase()}
           </div>
-          <div style={{ fontSize: 20, color: "#9ca3af" }}>
+          <div style={{ display: "flex", fontSize: 20, color: "#cbd5e1" }}>
             {PERSON.name}
           </div>
         </div>
@@ -73,7 +77,8 @@ export default async function Image({
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
-              fontSize: 52,
+              display: "flex",
+              fontSize: 50,
               fontWeight: 800,
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
@@ -84,8 +89,9 @@ export default async function Image({
           </div>
           <div
             style={{
+              display: "flex",
               fontSize: 26,
-              color: "#93c5fd",
+              color: "#67e8f9",
               fontWeight: 600,
             }}
           >
@@ -107,6 +113,7 @@ export default async function Image({
               <div
                 key={tag}
                 style={{
+                  display: "flex",
                   padding: "8px 16px",
                   borderRadius: 10,
                   backgroundColor: "rgba(255,255,255,0.06)",

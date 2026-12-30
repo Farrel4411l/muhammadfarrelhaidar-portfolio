@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { PERSON } from "@/lib/portfolio-data";
 
-export const alt = `${PERSON.name} — ${PERSON.role} Portfolio`;
+export const alt = `${PERSON.name} — ${PERSON.role} & Live Hybrid RAG AI Lab`;
 export const size = {
   width: 1200,
   height: 630,
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
           padding: "64px 72px",
           backgroundColor: "#040509",
           backgroundImage:
-            "radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.22), transparent 45%), radial-gradient(circle at 18% 85%, rgba(139, 92, 246, 0.18), transparent 45%)",
+            "radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.24), transparent 45%), radial-gradient(circle at 18% 85%, rgba(139, 92, 246, 0.2), transparent 45%)",
           color: "#ffffff",
         }}
       >
@@ -59,18 +59,18 @@ export default function OpenGraphImage() {
                 backgroundColor: "rgba(255,255,255,0.05)",
                 fontSize: 18,
                 fontWeight: 600,
-                color: "#93c5fd",
+                color: "#67e8f9",
                 letterSpacing: "0.06em",
               }}
             >
-              AI & MACHINE LEARNING ENGINEER
+              AI & MACHINE LEARNING ENGINEER • LIVE RAG LAB
             </div>
           </div>
           <div
             style={{
               display: "flex",
               fontSize: 20,
-              color: "#9ca3af",
+              color: "#cbd5e1",
             }}
           >
             Jakarta, Indonesia
@@ -87,7 +87,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 72,
+              fontSize: 70,
               fontWeight: 800,
               lineHeight: 1.05,
               letterSpacing: "-0.03em",
@@ -99,13 +99,13 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 28,
+              fontSize: 27,
               lineHeight: 1.4,
               color: "#cbd5e1",
-              maxWidth: 960,
+              maxWidth: 980,
             }}
           >
-            Informatics Engineering at Kwik Kian Gie • Building QLoRA LLMs, Multi-Agent RAG, Empirical NLP & Full-Stack AI Systems.
+            Trainable ACV-RAG (NusantaraClaim-16K) • 4-Bit QLoRA Qwen2.5 • IndoBERT NLP • Registered HAKI #001610399 • Interactive Live AI Assistant.
           </div>
         </div>
 
@@ -120,10 +120,10 @@ export default function OpenGraphImage() {
         >
           <div style={{ display: "flex", gap: 12 }}>
             {[
-              "QLoRA & Hybrid RAG",
-              "IndoBERT NLP",
-              "FastAPI & Next.js",
-              "CleanTech MRV",
+              "ACV-RAG 16K",
+              "QLoRA Qwen2.5",
+              "HAKI #001610399",
+              "Live LLM Studio",
             ].map((pill) => (
               <div
                 key={pill}
@@ -145,11 +145,11 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: 20,
-              color: "#60a5fa",
+              color: "#67e8f9",
               fontWeight: 600,
             }}
           >
-            github.com/Farrel4411l
+            {`github.com/${PERSON.handle}`}
           </div>
         </div>
       </div>

@@ -1,169 +1,230 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Sparkles, MapPin } from "lucide-react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FEATURED_PROJECTS, PERSON } from "@/lib/portfolio-data";
+import { useLanguage } from "@/lib/i18n-context";
 
-const heroHighlights = [
-  { label: "Flagship Systems", value: `${FEATURED_PROJECTS.length}+`, sub: "Production & Research Builds" },
-  { label: "Primary Focus", value: "LLM & RAG", sub: "QLoRA • Multi-Agent • NLP" },
-  { label: "Academic Track", value: "Sem 5", sub: "Kwik Kian Gie Informatics" },
-  { label: "Base Location", value: "Jakarta", sub: "Indonesia • Remote Ready" },
-];
+const NeuralCore3D = dynamic(() => import("@/components/NeuralCore3D"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[440px] rounded-[2rem] border border-white/10 bg-white/[0.02] flex items-center justify-center text-xs font-mono text-cyan-300">
+      Initializing 3D Neural Lattice...
+    </div>
+  ),
+});
 
 export default function Hero() {
+  const { t } = useLanguage();
+
+  const heroStats = [
+    {
+      label: t("AI & Software Builds", "Sistem AI & Software"),
+      value: `${FEATURED_PROJECTS.length}+`,
+      sub: t("26 GitHub Repositories", "26 Repositori GitHub"),
+    },
+    {
+      label: t("Registered IP (HAKI)", "Hak Cipta Resmi (HAKI)"),
+      value: "#001610399",
+      sub: t("Ministry of Law RI", "Kemenkum RI • WEB IC"),
+    },
+    {
+      label: t("Flagship RAG Score", "Skor Riset ACV-RAG"),
+      value: "0.9444",
+      sub: t("Faithfulness ($0 API)", "Faithfulness ($0 API)"),
+    },
+    {
+      label: t("QLoRA Edge SLM", "QLoRA Edge SLM"),
+      value: "96.1%",
+      sub: t("Pass@1 in 5.24 GB VRAM", "Pass@1 di 5.24 GB VRAM"),
+    },
+  ];
+
   return (
     <section
       id="about"
-      className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 pt-28 pb-20 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center px-4 pt-28 pb-16 overflow-hidden"
     >
-      {/* Ambient Animated Background Orbs */}
-      <motion.div
-        animate={{
-          scale: [1, 1.08, 1],
-          opacity: [0.14, 0.22, 0.14],
-        }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[760px] bg-blue-600/20 rounded-full blur-[160px] -z-10 pointer-events-none"
-      />
-      <motion.div
-        animate={{
-          scale: [1, 1.12, 1],
-          opacity: [0.1, 0.18, 0.1],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute top-1/3 right-1/5 w-[480px] h-[480px] bg-purple-600/20 rounded-full blur-[130px] -z-10 pointer-events-none"
-      />
-
-      {/* Subtle Radial Grid Backdrop */}
+      {/* Ambient Background Glows */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-[radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_65%,transparent_100%)]"
+        className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] bg-cyan-600/15 rounded-full blur-[160px] -z-10 pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-1/4 right-1/5 w-[520px] h-[520px] bg-purple-600/15 rounded-full blur-[140px] -z-10 pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 bg-[radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_45%,#000_65%,transparent_100%)]"
       />
 
-      <div className="max-w-5xl z-10">
-        <motion.div
-          initial={false}
-          animate={{ y: 0 }}
-          className="inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-xl text-xs sm:text-sm font-semibold tracking-wide text-blue-300"
-        >
-          <Sparkles className="w-4 h-4 text-blue-400" />
-          <span>{PERSON.headline}</span>
-        </motion.div>
+      <div className="max-w-6xl mx-auto w-full z-10">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Column: Identity, Bio & Multi-Page CTAs */}
+          <div className="lg:col-span-7 text-left">
+            <div className="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full border border-cyan-400/25 bg-cyan-500/10 backdrop-blur-xl text-xs sm:text-sm font-semibold tracking-wide text-cyan-200">
+              <Sparkles className="w-4 h-4 text-cyan-300 shrink-0" />
+              <span>{t(PERSON.headline.en, PERSON.headline.id)}</span>
+            </div>
 
-        {/* Keep H1 opacity:1 on initial SSR render for instant LCP & Google indexing */}
-        <h1 className="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tighter mb-6 text-white leading-[1.05]">
-          Muhammad <br className="md:hidden" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
-            Farrel Haidar
-          </span>
-        </h1>
+            {/* SSR-visible H1 for instant LCP & Google indexing */}
+            <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tighter mb-5 text-white leading-[1.05]">
+              Muhammad <br className="sm:hidden" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400">
+                Farrel Haidar
+              </span>
+            </h1>
 
-        <p className="text-base sm:text-lg md:text-xl text-gray-300/90 mb-8 leading-relaxed max-w-3xl mx-auto font-light">
-          Informatics Engineering undergraduate at{" "}
-          <strong className="text-white font-medium">
-            {PERSON.education.institution}
-          </strong>{" "}
-          specializing in{" "}
-          <strong className="text-white font-medium">
-            LLM Fine-Tuning (QLoRA)
-          </strong>
-          ,{" "}
-          <strong className="text-white font-medium">
-            Multi-Agent RAG
-          </strong>
-          ,{" "}
-          <strong className="text-white font-medium">
-            Empirical NLP &amp; Computer Vision
-          </strong>
-          , and full-stack{" "}
-          <strong className="text-white font-medium">
-            FastAPI / Next.js
-          </strong>{" "}
-          control planes.
-        </p>
+            <p className="text-base sm:text-lg text-gray-300 mb-6 leading-relaxed max-w-2xl">
+              {t(
+                <>
+                  Informatics Engineering undergraduate at{" "}
+                  <strong className="text-white font-semibold">
+                    {PERSON.education.institution}
+                  </strong>{" "}
+                  building{" "}
+                  <strong className="text-white font-semibold">
+                    Trainable ACV-RAG &amp; Local Verifiers (16K Dataset)
+                  </strong>
+                  ,{" "}
+                  <strong className="text-white font-semibold">
+                    4-Bit QLoRA Small Language Models
+                  </strong>
+                  ,{" "}
+                  <strong className="text-white font-semibold">
+                    Empirical IndoBERT &amp; Vision Benchmarks
+                  </strong>
+                  , and{" "}
+                  <strong className="text-white font-semibold">
+                    HAKI-Certified Full-Stack Systems
+                  </strong>
+                  .
+                </>,
+                <>
+                  Mahasiswa S1 Teknik Informatika di{" "}
+                  <strong className="text-white font-semibold">
+                    {PERSON.education.institution}
+                  </strong>{" "}
+                  yang membangun{" "}
+                  <strong className="text-white font-semibold">
+                    Trainable ACV-RAG &amp; Verifier Lokal (Dataset 16K)
+                  </strong>
+                  ,{" "}
+                  <strong className="text-white font-semibold">
+                    4-Bit QLoRA Small Language Models
+                  </strong>
+                  ,{" "}
+                  <strong className="text-white font-semibold">
+                    Riset Empiris IndoBERT &amp; Computer Vision
+                  </strong>
+                  , serta{" "}
+                  <strong className="text-white font-semibold">
+                    Sistem Full-Stack Bersertifikat HAKI
+                  </strong>
+                  .
+                </>
+              )}
+            </p>
 
-        <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-10">
-          <MapPin className="w-4 h-4 text-blue-400" />
-          <span>
-            {PERSON.location.city}, {PERSON.location.country} • Batch 2024 ({PERSON.education.semester})
-          </span>
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-gray-300 mb-8">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-cyan-400" />
+                {PERSON.location.city}, {PERSON.location.country} •{" "}
+                {t(PERSON.education.semester.en, PERSON.education.semester.id)}
+              </span>
+              <Link
+                href="/credentials"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 font-medium hover:bg-emerald-500/20 transition-colors"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>
+                  {t(
+                    "Registered HAKI #001610399",
+                    "Pemegang HAKI #001610399"
+                  )}
+                </span>
+              </Link>
+            </div>
+
+            {/* Primary & Secondary Action Buttons */}
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 mb-8">
+              <Link
+                href="/ai-lab"
+                className="group inline-flex items-center justify-center gap-2 bg-white text-black px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-transform hover:scale-[1.03] active:scale-95"
+              >
+                <Sparkles className="w-4 h-4 text-blue-600" />
+                <span>
+                  {t("Try Live AI & RAG Lab", "Coba Live AI & RAG Lab")}
+                </span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+
+              <Link
+                href="/projects"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base border border-white/20 bg-white/[0.04] hover:bg-white/10 text-white transition-all"
+              >
+                <span>
+                  {t("Explore Projects", "Jelajahi Proyek")}
+                </span>
+              </Link>
+
+              <div className="flex items-center gap-2.5">
+                <a
+                  href={PERSON.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full font-semibold text-sm border border-blue-400/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-200 transition-all"
+                >
+                  <FaLinkedin className="w-4 h-4 text-blue-400" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={PERSON.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full font-semibold text-sm border border-white/15 bg-white/[0.03] hover:bg-white/10 text-white transition-all"
+                >
+                  <FaGithub className="w-4 h-4" />
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Three.js 3D WebGL Neural Core */}
+          <div className="lg:col-span-5">
+            <NeuralCore3D />
+          </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mb-16">
-          <a
-            href="#portfolio"
-            className="group relative flex items-center justify-center gap-2 bg-white text-black px-8 py-4 rounded-full font-semibold overflow-hidden transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto"
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              Explore GitHub Projects
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </span>
-          </a>
-          <a
-            href={PERSON.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2.5 px-7 py-4 rounded-full font-semibold border border-blue-400/25 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-400/45 transition-all text-blue-200 backdrop-blur-sm w-full sm:w-auto"
-          >
-            <FaLinkedin className="w-5 h-5 text-blue-400" />
-            <span>LinkedIn</span>
-          </a>
-          <a
-            href={PERSON.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2.5 px-7 py-4 rounded-full font-semibold border border-white/20 bg-white/[0.03] hover:bg-white/10 hover:border-white/40 transition-all text-white backdrop-blur-sm w-full sm:w-auto"
-          >
-            <FaGithub className="w-5 h-5" />
-            <span>GitHub</span>
-          </a>
-          <a
-            href="#contact"
-            className="px-7 py-4 rounded-full font-semibold border border-white/10 hover:bg-white/10 transition-all text-gray-200 w-full sm:w-auto"
-          >
-            Contact Me
-          </a>
-        </div>
-
-        {/* Verified Summary Metrics Strip */}
-        <motion.div
-          initial={{ y: 16 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.6, type: "spring", bounce: 0.2 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto text-left"
-        >
-          {heroHighlights.map((item) => (
+        {/* Bottom 4-Card Verified Metrics Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+          {heroStats.map((stat) => (
             <div
-              key={item.label}
-              className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md hover:border-white/20 transition-colors"
+              key={stat.label}
+              className="p-4 sm:p-5 rounded-2xl bg-white/[0.025] border border-white/10 backdrop-blur-md hover:border-white/20 transition-colors"
             >
-              <p className="text-xs uppercase tracking-wider text-gray-400 font-medium">
-                {item.label}
+              <p className="text-xs uppercase tracking-wider text-gray-400 font-medium flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-cyan-400" />
+                <span>{stat.label}</span>
               </p>
-              <p className="text-2xl font-bold text-white mt-1 tracking-tight">
-                {item.value}
+              <p className="text-2xl sm:text-3xl font-extrabold text-white mt-1.5 tracking-tight">
+                {stat.value}
               </p>
-              <p className="text-xs text-gray-400 mt-0.5">{item.sub}</p>
+              <p className="text-xs text-gray-300 mt-0.5">{stat.sub}</p>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
-
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-        className="mt-12"
-      >
-        <a
-          href="#experience"
-          aria-label="Scroll to Experience and Education"
-          className="p-3 rounded-full bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition-all flex items-center justify-center"
-        >
-          <ChevronDown className="w-5 h-5" />
-        </a>
-      </motion.div>
     </section>
   );
 }

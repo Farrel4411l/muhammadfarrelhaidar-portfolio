@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${PERSON.name} — ${PERSON.role}`,
     short_name: PERSON.shortName,
-    description: PERSON.tagline,
+    description: PERSON.tagline.en,
     start_url: "/",
     display: "standalone",
     background_color: "#030303",
